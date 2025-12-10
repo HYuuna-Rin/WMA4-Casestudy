@@ -61,10 +61,20 @@ slider.addEventListener("touchend", () => {
 });
 
 
-/* ARITCLE */
+/* ARTICLE: navigate cards to external resources */
 function navigateToContent(location) {
-  // This will open the URL in a new tab
-  window.open(`/HTML/articlecontent.html?location=${location}`, '_blank');
+  const articleLinks = {
+    intramuros: 'https://freetworoam.com/2024/12/06/exploring-the-old-wall-city-of-manila-intramuros/',
+    kawasan: 'https://guidetothephilippines.ph/articles/adventure-and-outdoors/kawasan-falls-cebu-guide',
+    rizalpark: 'https://lakbaypinas.com/guide-to-rizal-park-or-luneta-park-in-manila-2025/',
+    banaue: 'https://thehappytrip.com/2019/05/banaue-ifugao-travel-guide/',
+    chocolatehills: 'https://www.journeyera.com/chocolate-hills-bohol/',
+    boracay: 'https://www.neverendingfootsteps.com/things-to-do-boracay-philippines/',
+    surigao: 'https://kotheexplorer.net/2022/10/07/exploring-surigao-del-sur-a-primer/',
+  };
+
+  const url = articleLinks[location] || `https://www.google.com/search?q=${encodeURIComponent(location + ' Philippines travel guide')}`;
+  window.location.href = url;
 }
 
 /* CULTURE upto COMMUNITY */

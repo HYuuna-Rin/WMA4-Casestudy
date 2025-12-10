@@ -2,7 +2,7 @@
 const navbarPlaceholder = document.getElementById('navbar-placeholder');
 
 if (navbarPlaceholder) {
-  fetch('navbar/navbar.html')
+  fetch('/Casestudy/Artvelfun/navbar/navbar.html')
     .then((response) => response.text())
     .then((data) => {
       navbarPlaceholder.innerHTML = data;
@@ -55,9 +55,12 @@ if (navbarPlaceholder) {
         });
       }
 
-      document.querySelector('.destination').addEventListener('click', function(event) {
-        event.preventDefault(); // Prevent the default link behavior
-      });
+      const destinationLink = document.querySelector('.destination');
+      if (destinationLink) {
+        destinationLink.addEventListener('click', function(event) {
+          event.preventDefault();
+        });
+      }
 
       // Close dropdowns when clicking outside
       document.addEventListener('click', (event) => {
